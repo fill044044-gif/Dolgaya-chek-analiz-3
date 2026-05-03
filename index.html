@@ -1,0 +1,557 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>РђРЅС‚РёРєСЂРёР·РёСЃРЅС‹Р№ РїРµСЂРµР·Р°РїСѓСЃРє РїРµРєР°СЂРЅРё РІ Р”Р°РІС‹РґРѕРІСЃРєРѕРј</title>
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --slide: #111318;
+      --ink: #f8fafc;
+      --muted: #c7ced8;
+      --quiet: #7b8494;
+      --line: #3a4150;
+      --amber: #f2a51a;
+      --amber-soft: #f9d276;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 80% -10%, rgba(242, 165, 26, 0.18), transparent 32rem),
+        linear-gradient(180deg, #171a21, var(--bg) 28rem);
+      color: var(--ink);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem clamp(1rem, 3vw, 2.2rem);
+      background: rgba(11, 13, 17, 0.84);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav a {
+      min-width: 2rem;
+      color: var(--quiet);
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.28rem 0.5rem;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+      border-color: rgba(242, 165, 26, 0.65);
+    }
+
+    main {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .slide {
+      position: relative;
+      min-height: min(720px, calc(100vh - 5.5rem));
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 2.2rem;
+      padding: clamp(2rem, 4vw, 4.2rem);
+      overflow: hidden;
+      background: var(--slide);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.44);
+      page-break-after: always;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0.9rem;
+      height: 100%;
+      background: var(--amber);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      right: -8rem;
+      top: -10rem;
+      width: 20rem;
+      height: 20rem;
+      border: 2px solid rgba(242, 165, 26, 0.28);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .kicker {
+      position: relative;
+      z-index: 1;
+      color: var(--amber);
+      font-size: clamp(0.72rem, 1vw, 0.86rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 980px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      margin-bottom: 1.6rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      margin-bottom: 1.2rem;
+    }
+
+    .lead {
+      position: relative;
+      z-index: 1;
+      max-width: 930px;
+      color: var(--muted);
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 2rem;
+    }
+
+    .statement {
+      position: relative;
+      z-index: 1;
+      max-width: 1050px;
+      color: var(--amber-soft);
+      font-size: clamp(1.45rem, 2.7vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-top: 2.2rem;
+    }
+
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem 2rem;
+      margin-top: 2.3rem;
+    }
+
+    .grid-3 {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.3rem;
+    }
+
+    .item {
+      border-left: 4px solid var(--amber);
+      padding-left: 1rem;
+    }
+
+    .item h3 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    }
+
+    .item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+      line-height: 1.38;
+    }
+
+    .metric {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      line-height: 1.35;
+    }
+
+    ul {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 2rem 0 0;
+      padding-left: 1.4rem;
+      color: var(--ink);
+      font-size: clamp(1.12rem, 1.65vw, 1.45rem);
+      line-height: 1.35;
+    }
+
+    li { margin-bottom: 0.8rem; }
+
+    table {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      font-size: clamp(0.9rem, 1.2vw, 1.08rem);
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--amber-soft);
+      background: #252b35;
+      font-size: 0.82em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.025); }
+
+    .timeline {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 2.2rem;
+    }
+
+    .phase {
+      border-left: 4px solid var(--amber);
+      padding-left: 1rem;
+    }
+
+    .phase strong {
+      display: block;
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .phase span {
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.2vw, 1.06rem);
+      line-height: 1.35;
+    }
+
+    .footer {
+      position: absolute;
+      left: clamp(2rem, 4vw, 4.2rem);
+      right: clamp(2rem, 4vw, 4.2rem);
+      bottom: 1.45rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+      color: var(--quiet);
+      font-size: 0.78rem;
+    }
+
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .amber { color: var(--amber); }
+    .blue { color: var(--blue); }
+
+    @media (max-width: 820px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .brand { white-space: normal; }
+      .slide {
+        aspect-ratio: auto;
+        min-height: 760px;
+        padding-bottom: 4.6rem;
+      }
+      .grid, .grid-3, .timeline { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar { display: none; }
+      main { width: 100%; padding: 0; }
+      .slide {
+        width: 100vw;
+        min-height: 100vh;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">РЎ РїС‹Р»Сѓ СЃ Р¶Р°СЂСѓ В· Р”Р°РІС‹РґРѕРІСЃРєРёР№ В· 90-РґРЅРµРІРЅС‹Р№ РїРµСЂРµР·Р°РїСѓСЃРє</div>
+    <nav class="nav" aria-label="РќР°РІРёРіР°С†РёСЏ РїРѕ СЃР»Р°Р№РґР°Рј">
+      <a href="#s1">01</a><a href="#s2">02</a><a href="#s3">03</a><a href="#s4">04</a><a href="#s5">05</a>
+      <a href="#s6">06</a><a href="#s7">07</a><a href="#s8">08</a><a href="#s9">09</a><a href="#s10">10</a>
+      <a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a><a href="#s14">14</a><a href="#s15">15</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="slide" id="s1">
+      <div class="kicker">PRO-Р°РЅР°Р»РёР· / РљРѕСЃС‚СЂРѕРјР° / 3 РјР°СЏ 2026</div>
+      <h1>РђРЅС‚РёРєСЂРёР·РёСЃРЅС‹Р№ РїРµСЂРµР·Р°РїСѓСЃРє РїРµРєР°СЂРЅРё РІ Р”Р°РІС‹РґРѕРІСЃРєРѕРј</h1>
+      <p class="lead">Р РµС€РµРЅРёРµ РґР»СЏ СЃРѕР±СЃС‚РІРµРЅРЅРёРєР°: РґР°С‚СЊ С‚РѕС‡РєРµ 90 РґРЅРµР№ РЅР° РґРѕРєР°Р·Р°С‚РµР»СЊСЃС‚РІРѕ РїРѕС‚РµРЅС†РёР°Р»Р°, РЅРµ СЂР°Р·СЂСѓС€Р°СЏ РїСЂРѕРёР·РІРѕРґСЃС‚РІРµРЅРЅРѕРµ РЈРўРџ СЂР°РЅСЊС€Рµ РїСЂРѕРІРµСЂРєРё С†РёС„СЂР°РјРё.</p>
+      <div class="statement">Р“РёРїРѕС‚РµР·Р°: С‚РѕС‡РєР° РїРѕС‚РµСЂСЏР»Р° С‚СЂР°С„РёРє Рё СѓРїСЂР°РІР»СЏРµРјРѕСЃС‚СЊ, Р° РЅРµ РїСЂР°РІРѕ Р¶РёС‚СЊ.</div>
+      <div class="footer"><span>РЎРµС‚СЊ РїРµРєР°СЂРµРЅ В«РЎ РїС‹Р»Сѓ СЃ Р¶Р°СЂСѓВ»</span><span>РџРµСЂРµР·Р°РїСѓСЃРє РґРѕ 3 Р°РІРіСѓСЃС‚Р° 2026</span></div>
+    </section>
+
+    <section class="slide" id="s2">
+      <div class="kicker">01 / Р’РµСЂРґРёРєС‚</div>
+      <h2>РќРµ Р·Р°РєСЂС‹РІР°С‚СЊ СЃСЂР°Р·Сѓ. РџСЂРѕРІРµСЂРёС‚СЊ РїРѕС‚РµРЅС†РёР°Р» СѓРїСЂР°РІР»РµРЅРёРµРј.</h2>
+      <p class="lead">Р—Р°РїСѓСЃС‚РёС‚СЊ 90-РґРЅРµРІРЅС‹Р№ РїРµСЂРµР·Р°РїСѓСЃРє: РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ РІРµСЂРЅСѓС‚СЊ С‡РµРєРё Рё РїСЂРёРІРµСЃС‚Рё Р¤РћРў/СЃРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ Рє РЅРѕСЂРјРµ.</p>
+      <div class="grid">
+        <div class="item"><h3 class="red">РџСЂРѕР±Р»РµРјР°</h3><p>Р Р°Р±РѕС‚Р° РѕРєРѕР»Рѕ РЅСѓР»СЏ: С‚РѕС‡РєР° СЃС‚Р°Р»Р° СѓСЏР·РІРёРјР° Рє Р»СЋР±РѕРјСѓ РїСЂРѕСЃРµРґР°РЅРёСЋ РІС‹СЂСѓС‡РєРё.</p></div>
+        <div class="item"><h3 class="green">РџРѕС‚РµРЅС†РёР°Р»</h3><p>РћСЃС‚Р°РЅРѕРІРєР° Рё СЃРїР°Р»СЊРЅС‹Р№ СЂР°Р№РѕРЅ РґР°СЋС‚ С€Р°РЅСЃ РІРµСЂРЅСѓС‚СЊ С‡Р°СЃС‚РѕС‚Сѓ РїРѕРєСѓРїРѕРє.</p></div>
+        <div class="item"><h3 class="amber">Р РёСЃРє</h3><p>РЎР»РµРїРѕРµ СЃРѕРєСЂР°С‰РµРЅРёРµ Р¤РћРў РјРѕР¶РµС‚ СѓС…СѓРґС€РёС‚СЊ СЃРІРµР¶РµСЃС‚СЊ, РІРёС‚СЂРёРЅСѓ Рё СЃРµСЂРІРёСЃ.</p></div>
+        <div class="item"><h3 class="blue">РЈСЃР»РѕРІРёРµ</h3><p>РљР°Р¶РґС‹Р№ С€Р°Рі РґРѕР»Р¶РµРЅ РјРµРЅСЏС‚СЊ С†РёС„СЂС‹: С‡РµРєРё, СЃСЂРµРґРЅРёР№ С‡РµРє, Р¤РћРў, СЃРїРёСЃР°РЅРёСЏ.</p></div>
+      </div>
+      <div class="footer"><span>РЎС‚Р°СЂС‚РѕРІРѕРµ СЂРµС€РµРЅРёРµ</span><span>02</span></div>
+    </section>
+
+    <section class="slide" id="s3">
+      <div class="kicker">02 / Р”РёРЅР°РјРёРєР°</div>
+      <h2>РџСЂРѕР±Р»РµРјР° РЅР°С‡Р°Р»Р°СЃСЊ СЃ РїРѕС‚РµСЂРё С‡Р°СЃС‚РѕС‚С‹, Р° РЅРµ СЃ Р¤РћРў.</h2>
+      <div class="grid-3">
+        <div><div class="metric red">в€’3 000</div><div class="label">РїСЂРёРјРµСЂРЅР°СЏ РїРѕС‚РµСЂСЏ С‡РµРєРѕРІ РІ РјРµСЃСЏС† Рє СЃРёР»СЊРЅРѕРјСѓ РїРµСЂРёРѕРґСѓ</div></div>
+        <div><div class="metric green">+30 в‚Ѕ</div><div class="label">СЃСЂРµРґРЅРёР№ С‡РµРє РІС‹СЂРѕСЃ, РЅРѕ РЅРµ РїРµСЂРµРєСЂС‹Р» РїР°РґРµРЅРёРµ РїРѕС‚РѕРєР°</div></div>
+        <div><div class="metric red">30%+</div><div class="label">Р¤РћРў СЃС‚Р°Р» СЃР»РёС€РєРѕРј С‚СЏР¶РµР»С‹Рј РґР»СЏ С‚РµРєСѓС‰РµР№ РІС‹СЂСѓС‡РєРё</div></div>
+      </div>
+      <table>
+        <tr><th>РџРѕРєР°Р·Р°С‚РµР»СЊ</th><th>Р‘С‹Р»Рѕ</th><th>РЎРµР№С‡Р°СЃ</th><th>Р’С‹РІРѕРґ</th></tr>
+        <tr><td>Р§РµРєРё / РјРµСЃСЏС†</td><td>14вЂ“15 С‚С‹СЃ.</td><td>10вЂ“12 С‚С‹СЃ.</td><td class="red"><b>РїРѕС‚РµСЂСЏ С‡Р°СЃС‚РѕС‚С‹</b></td></tr>
+        <tr><td>РЎСЂРµРґРЅРёР№ С‡РµРє</td><td>126вЂ“145 в‚Ѕ</td><td>170+ в‚Ѕ</td><td class="green"><b>СЂРѕСЃС‚ РµСЃС‚СЊ</b></td></tr>
+        <tr><td>Р¤РћРў</td><td>25вЂ“27%</td><td>31вЂ“38%</td><td class="red"><b>РїРµСЂРµРіСЂСѓР·</b></td></tr>
+        <tr><td>РЎРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ</td><td>35вЂ“37%</td><td>РґРѕ 42%</td><td class="amber"><b>СЂР°Р·РѕР±СЂР°С‚СЊ SKU</b></td></tr>
+      </table>
+      <div class="footer"><span>Р¤РёРЅР°РЅСЃРѕРІР°СЏ РґРёРЅР°РјРёРєР°</span><span>03</span></div>
+    </section>
+
+    <section class="slide" id="s4">
+      <div class="kicker">03 / РџСЂРёС‡РёРЅР°</div>
+      <h2>Р¤РћРў вЂ” СЃРёРјРїС‚РѕРј. РЈРїСЂР°РІР»РµРЅРёРµ РїСЂРѕРґР°Р¶Р°РјРё вЂ” РєРѕСЂРµРЅСЊ.</h2>
+      <p class="lead">Р•СЃР»Рё РїСЂРѕСЃС‚Рѕ СѓР±СЂР°С‚СЊ РїСЂРѕРёР·РІРѕРґСЃС‚РІРѕ, РјРѕР¶РЅРѕ РЅРµ РІС‹Р»РµС‡РёС‚СЊ Р±РёР·РЅРµСЃ, Р° СѓРјРµРЅСЊС€РёС‚СЊ РµРіРѕ РґРѕ СЃР»Р°Р±РѕР№ С‚РѕС‡РєРё СЂРµР°Р»РёР·Р°С†РёРё.</p>
+      <div class="grid">
+        <div class="item"><h3 class="red">РЎРёРјРїС‚РѕРјС‹</h3><p>Р¤РћРў РІС‹С€Рµ РЅРѕСЂРјС‹, РїСЂРёР±С‹Р»СЊ РѕРєРѕР»Рѕ РЅСѓР»СЏ, СЃРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ РЅРµСЃС‚Р°Р±РёР»СЊРЅР°.</p></div>
+        <div class="item"><h3 class="amber">РљРѕСЂРЅРµРІС‹Рµ РїСЂРёС‡РёРЅС‹</h3><p>РќРµС‚ Р°РєС‚РёРІРЅРѕРіРѕ РјР°СЂРєРµС‚РёРЅРіР°, РІРёС‚СЂРёРЅС‹ РїРѕ РІСЂРµРјРµРЅРё РґРЅСЏ, РєР°СЃСЃРѕРІРѕР№ РґРѕРїСЂРѕРґР°Р¶Рё Рё РµР¶РµРґРЅРµРІРЅРѕРіРѕ РєРѕРЅС‚СЂРѕР»СЏ.</p></div>
+      </div>
+      <div class="statement">Р—Р°РґР°С‡Р° РїРµСЂРµР·Р°РїСѓСЃРєР° вЂ” РІРѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РјРѕРґРµР»СЊ: СЃРІРµР¶РµСЃС‚СЊ + С‚СЂР°С„РёРє + РґРёСЃС†РёРїР»РёРЅР°.</div>
+      <div class="footer"><span>РџСЂРёС‡РёРЅРЅРѕ-СЃР»РµРґСЃС‚РІРµРЅРЅР°СЏ Р»РѕРіРёРєР°</span><span>04</span></div>
+    </section>
+
+    <section class="slide" id="s5">
+      <div class="kicker">04 / Р РµР·РµСЂРІС‹</div>
+      <h2>Р”РµРЅСЊРіРё Р»РµР¶Р°С‚ РІ С‚СЂРµС… РјРµСЃС‚Р°С…: Р¤РћРў, СЃРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ, РЅРµРґРѕРІС‹СЂСѓС‡РєР°.</h2>
+      <div class="grid-3">
+        <div class="item"><h3 class="red">Р¤РћРў</h3><div class="metric">100вЂ“180 С‚С‹СЃ.</div><p>РіСЂР°С„РёРєРё, Р·Р°РіСЂСѓР·РєР° СЃРјРµРЅ, РІС‹СЂСѓС‡РєР° РЅР° С‡РµР»РѕРІРµРєР°</p></div>
+        <div class="item"><h3 class="amber">РЎРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ</h3><div class="metric">120вЂ“200 С‚С‹СЃ.</div><p>ABC, СЂРµС†РµРїС‚СѓСЂС‹, Р·Р°РєСѓРїРєРё, СЃРїРёСЃР°РЅРёСЏ, РјР°СЂР¶РёРЅР°Р»СЊРЅРѕСЃС‚СЊ</p></div>
+        <div class="item"><h3 class="green">РќРµРґРѕРІС‹СЂСѓС‡РєР°</h3><div class="metric">300вЂ“500 С‚С‹СЃ.</div><p>С‡РµРєРё, РєРѕРјР±Рѕ, РІРёС‚СЂРёРЅР°, СЂР°Р№РѕРЅРЅС‹Р№ РјР°СЂРєРµС‚РёРЅРі</p></div>
+      </div>
+      <div class="statement">Р“Р»Р°РІРЅС‹Р№ СЂРµР·РµСЂРІ вЂ” РІРµСЂРЅСѓС‚СЊ РµР¶РµРґРЅРµРІРЅСѓСЋ РїСЂРёС‡РёРЅСѓ Р·Р°Р№С‚Рё.</div>
+      <div class="footer"><span>РџРѕС‚РµСЂРё Рё СЂРµР·РµСЂРІС‹</span><span>05</span></div>
+    </section>
+
+    <section class="slide" id="s6">
+      <div class="kicker">05 / Unit economics</div>
+      <h2>РџСЂРёР±С‹Р»СЊ СЃРѕР±РёСЂР°РµС‚СЃСЏ РёР· С‡РµС‚С‹СЂРµС… СѓРїСЂР°РІР»СЏРµРјС‹С… СЂС‹С‡Р°РіРѕРІ.</h2>
+      <div class="statement">РџСЂРёР±С‹Р»СЊ = С‡РµРєРё Г— СЃСЂРµРґРЅРёР№ С‡РµРє Г— РІР°Р»РѕРІР°СЏ РјР°СЂР¶Р° в€’ Р¤РћРў в€’ РїРѕСЃС‚РѕСЏРЅРЅС‹Рµ СЂР°СЃС…РѕРґС‹</div>
+      <div class="grid">
+        <div class="item"><h3>Р’РµСЂРЅСѓС‚СЊ С‡РµРєРё</h3><p>РЈС‚СЂРѕ, РѕСЃС‚Р°РЅРѕРІРєР°, РІРµС‡РµСЂ, РїРѕСЃС‚РѕСЏРЅРЅС‹Рµ РіРѕСЃС‚Рё.</p></div>
+        <div class="item"><h3>РџРѕРґРЅСЏС‚СЊ С‡РµРє</h3><p>РљРѕРјР±Рѕ, РЅР°Р±РѕСЂС‹, РґРѕРїСЂРѕРґР°Р¶Р°, РїРѕРЅСЏС‚РЅС‹Рµ РѕС„С„РµСЂС‹.</p></div>
+        <div class="item"><h3>Р—Р°С‰РёС‚РёС‚СЊ РјР°СЂР¶Сѓ</h3><p>РђСЃСЃРѕСЂС‚РёРјРµРЅС‚, СЂРµС†РµРїС‚СѓСЂС‹, СЃРїРёСЃР°РЅРёСЏ, Р·Р°РєСѓРїРєРё.</p></div>
+        <div class="item"><h3>РќРѕСЂРјР°Р»РёР·РѕРІР°С‚СЊ Р¤РћРў</h3><p>Р“СЂР°С„РёРєРё РѕС‚ РІС‹СЂСѓС‡РєРё Рё РЅР°РіСЂСѓР·РєРё РїРѕ С‡Р°СЃР°Рј.</p></div>
+      </div>
+      <div class="footer"><span>Unit-СЌРєРѕРЅРѕРјРёРєР°</span><span>06</span></div>
+    </section>
+
+    <section class="slide" id="s7">
+      <div class="kicker">06 / KPI РЅР° 90 РґРЅРµР№</div>
+      <h2>Рљ 3 Р°РІРіСѓСЃС‚Р° С‚РѕС‡РєР° РґРѕР»Р¶РЅР° РґРѕРєР°Р·Р°С‚СЊ РїСЂР°РІРѕ Р¶РёС‚СЊ С†РёС„СЂР°РјРё.</h2>
+      <table>
+        <tr><th>РЈСЂРѕРІРµРЅСЊ</th><th>Р’С‹СЂСѓС‡РєР° / РјРµСЃСЏС†</th><th>Р¤РћРў</th><th>РЎРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ</th><th>РџСЂРёР±С‹Р»СЊ</th></tr>
+        <tr><td><b>РњРёРЅРёРјСѓРј</b></td><td>2,2вЂ“2,3 РјР»РЅ в‚Ѕ</td><td>27вЂ“28%</td><td>35вЂ“36%</td><td>200вЂ“300 С‚С‹СЃ. в‚Ѕ</td></tr>
+        <tr><td class="green"><b>РќРѕСЂРјР°</b></td><td>2,4вЂ“2,6 РјР»РЅ в‚Ѕ</td><td>25вЂ“26%</td><td>34вЂ“35%</td><td>350вЂ“500 С‚С‹СЃ. в‚Ѕ</td></tr>
+        <tr><td class="amber"><b>РЎРёР»СЊРЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚</b></td><td>2,7 РјР»РЅ в‚Ѕ+</td><td>РґРѕ 25%</td><td>РґРѕ 34%</td><td>500вЂ“700 С‚С‹СЃ. в‚Ѕ</td></tr>
+      </table>
+      <div class="statement">Р­С‚Рѕ РєРѕРЅС‚СЂРѕР»СЊРЅР°СЏ СЂР°РјРєР°, Р° РЅРµ РіР°СЂР°РЅС‚РёСЏ.</div>
+      <div class="footer"><span>Р¦РµР»РµРІС‹Рµ KPI</span><span>07</span></div>
+    </section>
+
+    <section class="slide" id="s8">
+      <div class="kicker">07 / РЎС†РµРЅР°СЂРёРё</div>
+      <h2>Р РµС€РµРЅРёРµ РЅРµ Р±РёРЅР°СЂРЅРѕРµ: РµСЃС‚СЊ С‡РµС‚С‹СЂРµ СѓРїСЂР°РІР»РµРЅС‡РµСЃРєРёС… С…РѕРґР°.</h2>
+      <table>
+        <tr><th>РЎС†РµРЅР°СЂРёР№</th><th>РљРѕРіРґР° РїСЂРёРјРµРЅСЏС‚СЊ</th><th>Р­С„С„РµРєС‚ / СЂРёСЃРє</th></tr>
+        <tr><td><b>РћРїС‚РёРјРёР·Р°С†РёСЏ</b></td><td>СЌРєРѕРЅРѕРјРёРєР° РїСЂРѕСЃРµР»Р°, РЅРѕ РїРѕС‚РѕРє РјРѕР¶РЅРѕ РІРµСЂРЅСѓС‚СЊ</td><td>+200вЂ“350 С‚С‹СЃ. в‚Ѕ/РјРµСЃ.</td></tr>
+        <tr><td><b>Р Р°Р·РіРѕРЅ</b></td><td>РµСЃС‚СЊ Р»РѕРєР°С†РёСЏ, РЅРѕ РЅРµС‚ РїСЂРёС‡РёРЅ РґР»СЏ РїРѕРІС‚РѕСЂРЅРѕРіРѕ РІРёР·РёС‚Р°</td><td>+300вЂ“600 С‚С‹СЃ. в‚Ѕ/РјРµСЃ.</td></tr>
+        <tr><td><b>РўРѕС‡РєР° СЂРµР°Р»РёР·Р°С†РёРё</b></td><td>РїСЂРѕРёР·РІРѕРґСЃС‚РІРѕ РЅРµ РѕРєСѓРїР°РµС‚СЃСЏ РїРѕСЃР»Рµ С‚РµСЃС‚Р°</td><td>СЌРєРѕРЅРѕРјРёСЏ Р¤РћРў, СЂРёСЃРє РїРѕС‚РµСЂРё РЈРўРџ</td></tr>
+        <tr><td><b>Р—Р°РєСЂС‹С‚РёРµ</b></td><td>РЅРµС‚ СЂРѕСЃС‚Р° Р·Р° 90 РґРЅРµР№</td><td>РѕСЃС‚Р°РЅРѕРІРёС‚СЊ СѓР±С‹С‚РѕРє Рё РІС‹СЃРІРѕР±РѕРґРёС‚СЊ СЂРµСЃСѓСЂСЃС‹</td></tr>
+      </table>
+      <div class="statement">Р РµРєРѕРјРµРЅРґР°С†РёСЏ: СЃРЅР°С‡Р°Р»Р° РѕРїС‚РёРјРёР·Р°С†РёСЏ + СЂР°Р·РіРѕРЅ.</div>
+      <div class="footer"><span>РЎС†РµРЅР°СЂРЅС‹Р№ Р°РЅР°Р»РёР·</span><span>08</span></div>
+    </section>
+
+    <section class="slide" id="s9">
+      <div class="kicker">08 / РњР°Р№</div>
+      <h2>3вЂ“31 РјР°СЏ: РІРµСЂРЅСѓС‚СЊ РґРІРёР¶РµРЅРёРµ Рё РёР·РјРµСЂРёС‚СЊ РїРµСЂРІРёС‡РЅС‹Р№ СЌС„С„РµРєС‚.</h2>
+      <div class="timeline">
+        <div class="phase"><strong>3вЂ“7 РјР°СЏ</strong><span>Р”РёР°РіРЅРѕСЃС‚РёРєР° РїРѕ С‡Р°СЃР°Рј, С‡РµРєР°Рј, Р¤РћРў, СЃРїРёСЃР°РЅРёСЏРј, С‚РѕРї-SKU.</span></div>
+        <div class="phase"><strong>8вЂ“14 РјР°СЏ</strong><span>Р’РёС‚СЂРёРЅР°, СѓС‚СЂРµРЅРЅРёРµ РѕС„С„РµСЂС‹, РєРѕРјР±Рѕ, РєР°СЃСЃРѕРІС‹Рµ С„СЂР°Р·С‹.</span></div>
+        <div class="phase"><strong>15вЂ“23 РјР°СЏ</strong><span>РћСЃС‚Р°РЅРѕРІРєР°, СЂР°Р№РѕРЅРЅС‹Рµ Р»РёСЃС‚РѕРІРєРё, РІРѕР·РІСЂР°С‚ СЃС‚Р°СЂС‹С… РіРѕСЃС‚РµР№.</span></div>
+        <div class="phase"><strong>24вЂ“31 РјР°СЏ</strong><span>РћС†РµРЅРєР° СЌС„С„РµРєС‚Р°, С„РёРєСЃР°С†РёСЏ Р»СѓС‡С€РёС… СЃРІСЏР·РѕРє, РєРѕСЂСЂРµРєС‚РёСЂРѕРІРєР° Р°СЃСЃРѕСЂС‚РёРјРµРЅС‚Р°.</span></div>
+      </div>
+      <div class="grid-3">
+        <div><div class="metric">12 500+</div><div class="label">С‡РµРєРѕРІ Р·Р° РјР°Р№</div></div>
+        <div><div class="metric">180вЂ“185 в‚Ѕ</div><div class="label">СЃСЂРµРґРЅРёР№ С‡РµРє</div></div>
+        <div><div class="metric green">2,25вЂ“2,35 РјР»РЅ в‚Ѕ</div><div class="label">РІС‹СЂСѓС‡РєР° РјР°СЏ</div></div>
+      </div>
+      <div class="footer"><span>РџР»Р°РЅ РјР°СЏ</span><span>09</span></div>
+    </section>
+
+    <section class="slide" id="s10">
+      <div class="kicker">09 / РСЋРЅСЊ</div>
+      <h2>РСЋРЅСЊ: С‡РёСЃС‚РёРј СЌРєРѕРЅРѕРјРёРєСѓ Р±РµР· СѓРЅРёС‡С‚РѕР¶РµРЅРёСЏ РЈРўРџ.</h2>
+      <ul>
+        <li>РџРµСЂРµСЃРѕР±СЂР°С‚СЊ РіСЂР°С„РёРєРё РїРѕ С‡Р°СЃР°Рј РїСЂРѕРґР°Р¶, Р° РЅРµ РїРѕ РїСЂРёРІС‹С‡РєРµ.</li>
+        <li>Р’РІРµСЃС‚Рё KPI СЃРјРµРЅС‹: РІС‹СЂСѓС‡РєР°, С‡РµРєРё, СЃСЂРµРґРЅРёР№ С‡РµРє, СЃРїРёСЃР°РЅРёСЏ, РґРѕРїСЂРѕРґР°Р¶Р°.</li>
+        <li>РџСЂРѕРІРµСЃС‚Рё ABC-Р°РЅР°Р»РёР·: РѕСЃС‚Р°РІРёС‚СЊ A, РїРµСЂРµСЃРѕР±СЂР°С‚СЊ B, СѓР±СЂР°С‚СЊ C.</li>
+        <li>РџСЂРѕРІРµСЂРёС‚СЊ СЂРµС†РµРїС‚СѓСЂС‹, Р·Р°РєСѓРїРєРё Рё РїРѕР·РёС†РёРё СЃ РІС‹СЃРѕРєРѕР№ СЃРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊСЋ.</li>
+        <li>РћРіСЂР°РЅРёС‡РёС‚СЊ СЃРїРёСЃР°РЅРёСЏ Рё РѕСЃС‚Р°С‚РєРё Рє Р·Р°РєСЂС‹С‚РёСЋ.</li>
+      </ul>
+      <div class="grid-3">
+        <div><div class="metric green">2,4вЂ“2,5 РјР»РЅ в‚Ѕ</div><div class="label">С†РµР»РµРІР°СЏ РІС‹СЂСѓС‡РєР° РёСЋРЅСЏ</div></div>
+        <div><div class="metric amber">РґРѕ 27%</div><div class="label">С†РµР»РµРІРѕР№ Р¤РћРў</div></div>
+        <div><div class="metric">250вЂ“400 С‚С‹СЃ. в‚Ѕ</div><div class="label">С†РµР»РµРІР°СЏ РїСЂРёР±С‹Р»СЊ</div></div>
+      </div>
+      <div class="footer"><span>РџР»Р°РЅ РёСЋРЅСЏ</span><span>10</span></div>
+    </section>
+
+    <section class="slide" id="s11">
+      <div class="kicker">10 / РСЋР»СЊ вЂ” 3 Р°РІРіСѓСЃС‚Р°</div>
+      <h2>Р—Р°РєСЂРµРїРёС‚СЊ РјРѕРґРµР»СЊ Рё РїСЂРёРЅСЏС‚СЊ СЂРµС€РµРЅРёРµ Р±РµР· СЌРјРѕС†РёР№.</h2>
+      <table>
+        <tr><th>Р‘Р»РѕРє</th><th>Р§С‚Рѕ Р·Р°РєСЂРµРїРёС‚СЊ</th><th>РљСЂРёС‚РµСЂРёР№</th></tr>
+        <tr><td>РџСЂРѕРґР°Р¶Рё</td><td>Р»СѓС‡С€РёРµ РєРѕРјР±Рѕ, СѓС‚СЂРѕ/РІРµС‡РµСЂ, РґРѕРјР°С€РЅРёРµ РЅР°Р±РѕСЂС‹</td><td>СЃС‚Р°Р±РёР»СЊРЅС‹Р№ СЂРѕСЃС‚ С‡РµРєРѕРІ</td></tr>
+        <tr><td>Р­РєРѕРЅРѕРјРёРєР°</td><td>Р¤РћРў 25вЂ“26%, СЃРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ 34вЂ“35%, СЃРїРёСЃР°РЅРёСЏ РµР¶РµРґРЅРµРІРЅРѕ</td><td>РїСЂРёР±С‹Р»СЊ 350 С‚С‹СЃ. в‚Ѕ+</td></tr>
+        <tr><td>РЈРїСЂР°РІР»РµРЅРёРµ</td><td>РµР¶РµРґРЅРµРІРЅР°СЏ РґРѕСЃРєР°, РѕС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№, СЂР°Р·Р±РѕСЂ РѕС‚РєР»РѕРЅРµРЅРёР№</td><td>РЅРµС‚ СЃР»РµРїС‹С… Р·РѕРЅ</td></tr>
+        <tr><td>Р РµС€РµРЅРёРµ</td><td>СЂР°Р·РІРёРІР°С‚СЊ / РјРµРЅСЏС‚СЊ С„РѕСЂРјР°С‚ / Р·Р°РєСЂС‹РІР°С‚СЊ</td><td>РїРѕ С„Р°РєС‚Сѓ KPI</td></tr>
+      </table>
+      <div class="footer"><span>Р—Р°РєСЂРµРїР»РµРЅРёРµ</span><span>11</span></div>
+    </section>
+
+    <section class="slide" id="s12">
+      <div class="kicker">11 / РџСЂРѕРґР°Р¶Рё</div>
+      <h2>РњР°СЂРєРµС‚РёРЅРі РґРѕР»Р¶РµРЅ СЃРѕР·РґР°РІР°С‚СЊ РїСЂРёС‡РёРЅС‹ Р·Р°Р№С‚Рё РІ РєРѕРЅРєСЂРµС‚РЅРѕРµ РІСЂРµРјСЏ РґРЅСЏ.</h2>
+      <table>
+        <tr><th>РЎС†РµРЅР°СЂРёР№</th><th>РћС„С„РµСЂ</th><th>Р—Р°РґР°С‡Р°</th></tr>
+        <tr><td>РЈС‚СЂРѕ</td><td>РєРѕС„Рµ + СЃРІРµР¶Р°СЏ РІС‹РїРµС‡РєР°</td><td>Р±С‹СЃС‚СЂРѕ РїРµСЂРµРґ СЂР°Р±РѕС‚РѕР№ РёР»Рё С‚СЂР°РЅСЃРїРѕСЂС‚РѕРј</td></tr>
+        <tr><td>Р”РµРЅСЊ</td><td>СЃС‹С‚РЅС‹Р№ РїРµСЂРµРєСѓСЃ / РѕР±РµРґРµРЅРЅС‹Р№ РЅР°Р±РѕСЂ</td><td>РїРѕРЅСЏС‚РЅР°СЏ С†РµРЅР° Рё СЃРєРѕСЂРѕСЃС‚СЊ</td></tr>
+        <tr><td>Р’РµС‡РµСЂ</td><td>РїРёСЂРѕРіРё Рё РЅР°Р±РѕСЂС‹ РґРѕРјРѕР№</td><td>Р·Р°Р№С‚Рё РїРѕ РїСѓС‚Рё РІ СЂР°Р№РѕРЅ</td></tr>
+        <tr><td>Р Р°Р№РѕРЅ</td><td>В«РјС‹ РѕР±РЅРѕРІРёР»Рё РїРµРєР°СЂРЅСЋВ»</td><td>РІРµСЂРЅСѓС‚СЊ СЃРѕСЃРµРґРµР№ Рё СЃС‚Р°СЂС‹С… РіРѕСЃС‚РµР№</td></tr>
+      </table>
+      <div class="statement">Р’РёС‚СЂРёРЅР° РґРѕР»Р¶РЅР° РїСЂРѕРґР°РІР°С‚СЊ Р·Р° РїРµСЂРІС‹Рµ 5 СЃРµРєСѓРЅРґ.</div>
+      <div class="footer"><span>Р›РѕРєР°Р»СЊРЅС‹Р№ РјР°СЂРєРµС‚РёРЅРі</span><span>12</span></div>
+    </section>
+
+    <section class="slide" id="s13">
+      <div class="kicker">12 / РљР°СЃСЃР° Рё РєРѕРЅС‚СЂРѕР»СЊ</div>
+      <h2>Р”РѕРїСЂРѕРґР°Р¶Р° Рё РµР¶РµРґРЅРµРІРЅР°СЏ РґРѕСЃРєР° вЂ” СЃС‚СЂР°С…РѕРІРєР° РѕС‚ РѕС‚РєР°С‚Р°.</h2>
+      <p class="lead">Р’РјРµСЃС‚Рѕ В«Р’Р°Рј С‡С‚Рѕ-РЅРёР±СѓРґСЊ РµС‰Рµ?В» вЂ” РєРѕРЅРєСЂРµС‚РЅРѕРµ РїСЂРµРґР»РѕР¶РµРЅРёРµ: В«Рљ РєРѕС„Рµ РґРѕР±Р°РІРёС‚СЊ СЃР»РѕР№РєСѓ РїРѕ Р°РєС†РёРё?В» РёР»Рё В«Р”РѕРјРѕР№ РЅР°Р±РѕСЂ РёР· С‚СЂРµС… РІС‹РіРѕРґРЅРµРµ?В».</p>
+      <div class="grid-3">
+        <div><div class="metric green">+10 в‚Ѕ</div><div class="label">Рє СЃСЂРµРґРЅРµРјСѓ С‡РµРєСѓ</div></div>
+        <div><div class="metric">12 000</div><div class="label">С‡РµРєРѕРІ РІ РјРµСЃСЏС†</div></div>
+        <div><div class="metric green">+120 С‚С‹СЃ. в‚Ѕ</div><div class="label">РІС‹СЂСѓС‡РєРё РІ РјРµСЃСЏС†</div></div>
+      </div>
+      <table>
+        <tr><th>РџРѕРєР°Р·Р°С‚РµР»СЊ</th><th>РџР»Р°РЅ</th><th>Р”РµР№СЃС‚РІРёРµ</th></tr>
+        <tr><td>Р’С‹СЂСѓС‡РєР°</td><td>80 000 в‚Ѕ/РґРµРЅСЊ</td><td>СЂР°Р·Р±РѕСЂ С‡Р°СЃРѕРІ</td></tr>
+        <tr><td>Р§РµРєРё</td><td>450/РґРµРЅСЊ</td><td>СЂР°Р±РѕС‚Р° СЃ С‚СЂР°С„РёРєРѕРј</td></tr>
+        <tr><td>РЎСЂРµРґРЅРёР№ С‡РµРє</td><td>185 в‚Ѕ</td><td>РґРѕРїСЂРѕРґР°Р¶Р°</td></tr>
+        <tr><td>Р¤РћРў</td><td>РґРѕ 27%</td><td>РіСЂР°С„РёРє СЃРјРµРЅ</td></tr>
+        <tr><td>РЎРїРёСЃР°РЅРёСЏ</td><td>РґРѕ 0,7%</td><td>РєРѕСЂСЂРµРєС†РёСЏ РІС‹РїРµС‡РєРё</td></tr>
+      </table>
+      <div class="footer"><span>РљР°СЃСЃР° Рё РµР¶РµРґРЅРµРІРЅС‹Р№ РєРѕРЅС‚СЂРѕР»СЊ</span><span>13</span></div>
+    </section>
+
+    <section class="slide" id="s14">
+      <div class="kicker">13 / РЈСЃР»РѕРІРёСЏ РІС‹С…РѕРґР°</div>
+      <h2>РљРѕРіРґР° Р·Р°РєСЂС‹С‚РёРµ СЃС‚Р°РЅРµС‚ СЂР°С†РёРѕРЅР°Р»СЊРЅС‹Рј СЂРµС€РµРЅРёРµРј.</h2>
+      <ul>
+        <li>РџРѕСЃР»Рµ 90 РґРЅРµР№ РІС‹СЂСѓС‡РєР° РЅРёР¶Рµ 2,0 РјР»РЅ в‚Ѕ.</li>
+        <li>Р¤РћРў РѕСЃС‚Р°РµС‚СЃСЏ РІС‹С€Рµ 30%.</li>
+        <li>РЎРµР±РµСЃС‚РѕРёРјРѕСЃС‚СЊ РІС‹С€Рµ 38% Р±РµР· РѕР±СЉРµРєС‚РёРІРЅРѕР№ РїСЂРёС‡РёРЅС‹.</li>
+        <li>РљРѕР»РёС‡РµСЃС‚РІРѕ С‡РµРєРѕРІ РЅРµ СЂР°СЃС‚РµС‚.</li>
+        <li>РћРїРµСЂР°С†РёРѕРЅРЅР°СЏ РїСЂРёР±С‹Р»СЊ РЅРёР¶Рµ 150вЂ“200 С‚С‹СЃ. в‚Ѕ.</li>
+      </ul>
+      <div class="statement">Р—Р°РєСЂС‹С‚РёРµ вЂ” СЂРµС€РµРЅРёРµ РїРѕСЃР»Рµ РїСЂРѕРІРµСЂРєРё РїРѕС‚РµРЅС†РёР°Р»Р° С†РёС„СЂР°РјРё.</div>
+      <div class="footer"><span>РљСЂРёС‚РµСЂРёРё РІС‹С…РѕРґР°</span><span>14</span></div>
+    </section>
+
+    <section class="slide" id="s15">
+      <div class="kicker">Р¤РёРЅР°Р»СЊРЅС‹Р№ РІРµСЂРґРёРєС‚</div>
+      <h2>Р—Р°РїСѓСЃС‚РёС‚СЊ 90-РґРЅРµРІРЅС‹Р№ РїРµСЂРµР·Р°РїСѓСЃРє.</h2>
+      <p class="lead">РћРїС‚РёРјРёР·Р°С†РёСЏ + СЂР°Р·РіРѕРЅ. Р¤РѕСЂРјР°С‚ СЂРµР°Р»РёР·Р°С†РёРё вЂ” Р·Р°РїР°СЃРЅРѕР№ СЃС†РµРЅР°СЂРёР№. Р—Р°РєСЂС‹С‚РёРµ вЂ” С‚РѕР»СЊРєРѕ РµСЃР»Рё С‚РѕС‡РєР° РЅРµ РґРѕРєР°Р¶РµС‚ РїСЂР°РІРѕ Р¶РёС‚СЊ С†РёС„СЂР°РјРё Рє 3 Р°РІРіСѓСЃС‚Р°.</p>
+      <div class="grid-3">
+        <div class="item"><h3 class="green">Р Р°Р·РІРёРІР°С‚СЊ</h3><p>РµСЃР»Рё РІС‹СЂСѓС‡РєР° РёРґРµС‚ Рє 2,4вЂ“2,7 РјР»РЅ в‚Ѕ.</p></div>
+        <div class="item"><h3 class="amber">РњРµРЅСЏС‚СЊ С„РѕСЂРјР°С‚</h3><p>РµСЃР»Рё РїСЂРѕРґР°Р¶Рё РЅРµ СЂР°СЃС‚СѓС‚, РЅРѕ Р»РѕРєР°С†РёСЏ РµС‰Рµ РЅСѓР¶РЅР° СЃРµС‚Рё.</p></div>
+        <div class="item"><h3 class="red">Р—Р°РєСЂС‹РІР°С‚СЊ</h3><p>РµСЃР»Рё РЅРµС‚ РїСЂРёР±С‹Р»Рё Рё РґРёРЅР°РјРёРєРё РїРѕСЃР»Рµ 90 РґРЅРµР№.</p></div>
+      </div>
+      <div class="footer"><span>Р¤РёРЅР°Р»</span><span>15</span></div>
+    </section>
+  </main>
+</body>
+</html>
